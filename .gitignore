@@ -1,0 +1,8 @@
+venu
+home/.env
+__pycache__/
+creds.json
+*.pyc
+*.pyo
+db.sqlite3
+/media/

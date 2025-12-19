@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toggle Button Example</title>
+    <style>
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .toggle-btn {
+            width: 100px;
+            padding: 10px;
+            text-align: center;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .toggle-btn.active {
+            background-color: #28a745;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="toggle-container">
+        <button class="toggle-btn" id="toggleButton" onclick="toggleOption()">Index</button>
+    </div>
+
+    <script>
+        let currentOption = "Index";
+
+        function toggleOption() {
+            let button = document.getElementById("toggleButton");
+
+            if (currentOption === "Index") {
+                currentOption = "Party Name";
+                button.innerText = "Party Name";
+                button.classList.add("active");
+            } else {
+                currentOption = "Index";
+                button.innerText = "Index";
+                button.classList.remove("active");
+            }
+        }
+    </script>
+
+</body>
+</html>

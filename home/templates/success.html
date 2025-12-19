@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<p>Form Submitted Successfully </p>
+
+<div id="buttonContainer"></div>
+
+<!--<input type="button" value="Submit Another Response" onclick="lets_return()">-->
+
+</body>
+<script>
+    const button = document.createElement("button");
+  button.type = "submit"; // Makes it a submit button
+  button.textContent = "Submit Another Response";
+  document.getElementById("buttonContainer").appendChild(button);
+
+   button.onclick = function(event) {
+<!--    event.preventDefault(); // Stops default form submission-->
+   lets_return();     // Call your custom function
+  };
+
+  // Add the button to the form
+  document.getElementById("buttonContainer").appendChild(button);
+
+  // Your custom function
+  function lets_return() {
+
+
+<!--    const formData = new FormData(document.getElementById("myForm"));-->
+<!--    const name = formData.get("name");-->
+<!--    alert("Submitting: " + name);-->
+
+<!--    // You can manually submit the form if needed:-->
+<!--    // document.getElementById("myForm").submit();-->
+  }
+
+
+    function lets_return(){
+     window.location.href = "/";  // Redirects to the home page
+    }
+
+</script>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Certificate Upload</title>
+     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.1/css/bootstrap-select.css" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.1/js/bootstrap-select.min.js"></script>
+
+    <style>
+
+
+        /* Animation keyframes */
+@keyframes slideUpFadeIn {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Base hidden state */
+.hidden-section {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.5s ease-out;
+}
+
+/* Visible class with animation */
+.visible {
+    animation: slideUpFadeIn 0.6s ease-out forwards;
+}
+.selectpicker,
+.bootstrap-select,
+.bootstrap-select .dropdown-menu {
+    z-index: 9999 !important;
+    position: relative !important;
+}
+
+
+        /* General Page Styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Main Container */
+        .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-left: 5px; /* Space between sections */
+        }
+
+        /* Left Side: Form */
+        .form-container {
+            flex: 2;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Right Side: Invoice Table */
+        .invoice-container {
+            flex: 1;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            margin-left: 60px; /* Space between sections */
+            margin-right: 5px; /* Space between sections */
+        }
+
+        h1, h2 {
+            text-align: left;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        /* Upload & Submit Buttons */
+        .upload-btn, .submit-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        .upload-btn {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .upload-btn:hover {
+            background-color: #218838;
+        }
+
+        .submit-btn {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .submit-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Invoice Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        /* Highlight Selected Invoice */
+        .highlight {
+            background-color: lightblue !important;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="heading hidden-section">
+ <h1 style="text-align:center">Test Certificate Upload Form.</h1> <hr><br><br>
+</div>
+
+<!--<div class="container">-->
+<div class="container hidden-section">
+
+    <!-- Left Side: Test Certificate Upload Form -->
+    <div class="form-container">
+
+  <h1>Select Party Name and Invoice No.</h1>
+
+        <hr> <br>
+        <form method="POST" enctype="multipart/form-data" id="partyForm">
+            {% csrf_token %}
+            <label for="party_name">Party Name:</label>
+            <select name="party_name" id="party_name"  class="selectpicker" data-live-search="true" data-actions-box="true"onchange="document.getElementById('partyForm').submit();">
+                <option value="">Select Party Name</option>
+                {% for party in party_names %}
+                    <option value="{{ party }}" {% if party == party_name_selected %}selected{% endif %}>
+                        {{ party }}
+                    </option>
+                {% endfor %}
+            </select>
+            <br><br>
+            <label for="invoice_no">Invoice No:</label>
+            <select name="invoice_no" id="invoice_no"  class="selectpicker"  data-live-search="true" data-actions-box="true"onchange="document.getElementById('partyForm').submit();">
+                <option value="">Select Invoice</option>
+                {% for invoice_no in invoice_nos %}
+                    <option value="{{ invoice_no }}" {% if invoice_no == invoice_no_selected %}selected{% endif %}>
+                        {{ invoice_no }}
+                    </option>
+                {% endfor %}
+            </select>
+
+        </form>
+    </div>
+
+</div>
+
+    <!-- GRN Data Table -->
+<!--<div class="grn_table">-->
+<div class="grn_table hidden-section">
+<table border="1">
+
+    <tr>
+        <th>Sl. No</th>
+        <th>Invoice No</th>
+        <th>Party Challan Date</th>
+        <th>GRN No</th>
+        <th>GRN Date</th>
+        <th>Purchase Order No</th>
+        <th>Challan Qty</th>
+        <th>item_names</th>
+        <th>UM</th>
+    </tr>
+    {% if grn_data %}
+
+        {% for challan_dt, grn_no, grn_dt, po_no, challenge_qty,item_name,um,item_code in grn_data %}
+
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ invoice_no_selected }}</td>
+                <td>{{ challan_dt }}</td>
+                <td>{{ grn_no }}</td>
+                <td>{{ grn_dt }}</td>
+                <td>{{ po_no }}</td>
+                <td>{{ challenge_qty }}</td>
+                <td>{{item_name }}</td>
+                <td>{{um}}</td>
+            </tr>
+        {% endfor %}
+    {% else %}
+        <tr>
+            <td colspan="5">No records available.</td>
+        </tr>
+    {% endif %}
+</table><br><br>
+
+<form action="{% url 'test' %}" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+      <button type="button" class="upload-btn" onclick="document.getElementById('fileInput').click()">
+        Upload Test Certificate
+    </button>
+    <input type="file" id="fileInput" name="fileInput" accept=".pdf" style="display:none;" onchange="showFileName()">
+    <span id="fileCell"></span> <!-- To show the file name -->
+    <ul>
+
+       {% for challan_dt, grn_no, grn_dt, po_no, challenge_qty,item_name,um,item_code in grn_data %}
+
+<!--            <li>{{ challan_dt}}</li> &lt;!&ndash; Extract first element if it's a list &ndash;&gt;-->
+            <input type="hidden" name="party_names" value="{{ party_names}}">
+            <input type="hidden" name="challan_dt" value="{{ challan_dt}}">
+            <input type="hidden" name="grn_no" value="{{ grn_no}}">
+            <input type="hidden" name="grn_dt" value="{{ grn_dt}}">
+            <input type="hidden" name="po_no" value="{{ po_no}}">
+            <input type="hidden" name="challenge_qty" value="{{ challenge_qty}}">
+            <input type="hidden" name="um" value="{{um}}">
+            <input type="hidden" name="item_code" value="{{item_code}}">
+        {% endfor %}
+
+        {% for item in item_names %}
+            <input type="hidden" name="item_names" value="{{ item}}">
+            <input type="hidden" name="invoice_no_selected" value="{{ invoice_no_selected}}">
+            <input type="hidden" name="party_name_selected" value="{{ party_name_selected}}">
+        {% endfor %}
+    </ul>
+  <input type="submit" value="Submit" style="
+    background-color: #ADD8E6;
+    color: black;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;"
+    onmouseover="this.style.backgroundColor='#87CEEB';"
+    onmouseout="this.style.backgroundColor='#ADD8E6';">
+
+</form>
+
+</div>
+<script>
+    let inv_no=document.getElementById("invoice_no").value;
+    let party_name=document.getElementById("party_name").value;
+
+   $(document).ready(function() {
+    $('.selectpicker').selectpicker();
+});
+
+
+
+ window.addEventListener('DOMContentLoaded', () => {
+        const sections = document.querySelectorAll('.hidden-section');
+        sections.forEach((section, index) => {
+            setTimeout(() => {
+                section.classList.add('visible');
+            }, index * 700); // Delay between animations (700ms between each)
+        });
+    });
+
+    function getCSRFToken() {
+        return document.querySelector('[name=csrfmiddlewaretoken]').value;
+    }
+
+    // Show selected file name
+    function showFileName() {
+        let fileInput = document.getElementById("fileInput");
+        if (fileInput.files.length > 0) {
+            let fileName = fileInput.files[0].name;
+            document.getElementById("fileCell").innerText = fileName;
+        }
+    }
+
+</script>
+</body>
+</html>
